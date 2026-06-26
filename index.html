@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sen. Kristen Gonzalez — A Frontier Tech Policy Debrief</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330;
+    --ink:#e6edf3; --muted:#9aa7b4; --faint:#6b7785;
+    --accent:#58a6ff; --accent2:#7ee787; --warn:#f0a020; --bad:#ff7b72; --purple:#bc8cff;
+    --line:#2a3340; --chip:#21304a;
+    --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;padding:5vh 7vw;flex-direction:column;animation:fade .35s ease}
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .kicker{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.1rem}
+  .kicker.k2{color:var(--accent2)} .kicker.kp{color:var(--purple)} .kicker.kw{color:var(--warn)}
+  h1{font-family:var(--serif);font-size:3.4rem;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+  h2{font-family:var(--serif);font-size:2.4rem;line-height:1.1;font-weight:700;margin-bottom:1.3rem;letter-spacing:-.01em}
+  p.lede{font-size:1.4rem;line-height:1.5;color:var(--muted);max-width:62ch}
+  .sub{color:var(--muted);font-size:1.05rem;line-height:1.5}
+
+  ul{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-top:.4rem}
+  li{font-size:1.16rem;line-height:1.45;padding-left:1.6rem;position:relative;color:var(--ink)}
+  li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+  li b{color:#fff}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 3rem;flex:1;align-content:start}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;flex:1;align-content:start}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.55rem}
+  .card h3{font-size:1.13rem;margin-bottom:.65rem;color:#fff;display:flex;align-items:center;gap:.55rem}
+  .card h3 .dot{width:.7rem;height:.7rem;border-radius:50%;flex:none}
+  .card ul{gap:.5rem;margin-top:.2rem}
+  .card li{font-size:1rem;padding-left:1.25rem}
+  .card li::before{width:.38rem;height:.38rem;top:.58em}
+
+  .chip{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--accent)}
+  .chip.law{background:#10301c;border-color:#1c5333;color:var(--accent2)}
+  .chip.senate{background:#2a2410;border-color:#5a4a16;color:var(--warn)}
+  .chip.committee{background:#2a1416;border-color:#5a2326;color:var(--bad)}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
+
+  blockquote{font-family:var(--serif);font-size:1.45rem;line-height:1.45;color:#fff;border-left:4px solid var(--accent);padding:.3rem 0 .3rem 1.5rem;margin:.5rem 0;max-width:56ch}
+  blockquote.g{border-left-color:var(--accent2)}
+  blockquote cite{display:block;font-family:var(--sans);font-size:.95rem;color:var(--faint);font-style:normal;margin-top:.9rem}
+
+  .stat{display:flex;flex-direction:column;gap:.2rem}
+  .stat .big{font-family:var(--serif);font-size:2.4rem;color:var(--accent2);font-weight:700;line-height:1}
+  .stat .lbl{font-size:.92rem;color:var(--muted)}
+
+  table{width:100%;border-collapse:collapse;font-size:1rem;margin-top:.5rem}
+  th,td{text-align:left;padding:.62rem .8rem;border-bottom:1px solid var(--line)}
+  th{color:var(--faint);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  td b{color:#fff}
+  .tag{font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;white-space:nowrap}
+  .t-law{background:#10301c;color:var(--accent2)} .t-sen{background:#2a2410;color:var(--warn)} .t-com{background:#2a1416;color:var(--bad)}
+
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);transition:width .3s;z-index:50}
+  .hint{position:fixed;bottom:1.6vh;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--faint);opacity:.55;z-index:40}
+  .pageno{position:fixed;bottom:1.6vh;right:2vw;font-size:.72rem;color:var(--faint);opacity:.55;z-index:40}
+
+  .center{justify-content:center}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;flex:1;align-content:center}
+  .pillar{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:1.6rem;display:flex;flex-direction:column;gap:.7rem}
+  .pillar .ico{font-size:1.5rem}
+  .pillar h3{font-size:1.22rem;color:#fff}
+  .pillar p{color:var(--muted);font-size:.96rem;line-height:1.45}
+  .pillar .bills{margin-top:auto;font-size:.83rem;color:var(--accent);font-weight:600}
+
+  .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:.9rem 1.2rem;font-size:1rem;color:var(--muted);margin-top:1rem}
+  .note b{color:var(--warn)}
+  .grid-rights{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.6rem}
+  .rstep{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem}
+  .rstep .n{font-family:var(--serif);font-size:1.5rem;color:var(--accent);font-weight:700}
+  .rstep h4{font-size:.98rem;margin:.35rem 0 .3rem;color:#fff}
+  .rstep p{font-size:.85rem;color:var(--muted);line-height:1.4}
+  small.cite{color:var(--faint);font-size:.8rem}
+
+  .divider{background:radial-gradient(circle at 30% 30%,#16203a,var(--bg) 70%)}
+  .divider .kicker{font-size:1rem}
+  .divider h1{font-size:3.8rem;max-width:18ch}
+  .secnum{font-family:var(--serif);font-size:7rem;color:var(--line);font-weight:700;line-height:.8;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide active center">
+    <div class="kicker k2">Deep Research Debrief · June 2026</div>
+    <h1>The Frontier-Tech<br>Record of<br>Kristen Gonzalez</h1>
+    <p class="lede" style="margin-top:1.5rem">How a democratic-socialist state senator built one of the most aggressive emerging-tech regulatory portfolios in any U.S. statehouse — <b style="color:#fff">AI, data centers, automated decisions, privacy.</b></p>
+    <div class="row" style="margin-top:1.9rem">
+      <span class="chip">Who she is</span>
+      <span class="chip">AI · data centers · privacy</span>
+      <span class="chip">Consequential automated decisions</span>
+      <span class="chip">The bills, in detail</span>
+    </div>
+  </section>
+
+  <!-- 2 WHO IS GONZALEZ -->
+  <section class="slide">
+    <div class="kicker k2">The Protagonist</div>
+    <h2>Who is Kristen Gonzalez?</h2>
+    <div class="two">
+      <div><ul>
+        <li><b>NY State Senator, District 59</b> — parts of Queens, Brooklyn &amp; Manhattan. Elected 2022.</li>
+        <li><b>DSA &amp; Working Families Party</b>–aligned democratic socialist; former tech-industry worker.</li>
+        <li><b>Chairs the Senate Internet &amp; Technology Committee</b> — and the <b>Elections Committee.</b></li>
+        <li>Has built <b>one of the most aggressive frontier-tech regulatory records</b> in any U.S. statehouse.</li>
+      </ul></div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--accent2)"></span>Her one-sentence thesis</h3>
+        <blockquote class="g" style="font-size:1.3rem;border:none;padding:0;margin:.3rem 0">"Technology should improve people's lives, not drive up our energy bills or exhaust our natural resources… We cannot wait for Washington to act."</blockquote>
+        <p class="sub" style="margin-top:1rem">Tech regulation framed as <b style="color:#fff">consumer protection, labor policy, climate policy, and anti-monopoly</b> all at once.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PHILOSOPHY -->
+  <section class="slide">
+    <div class="kicker k2">The Operating System</div>
+    <h2>Five threads run through every bill</h2>
+    <div class="three">
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>1 · Anti-concentration</h3><p class="sub">Big Tech has been "writing their own rules" — must be held accountable.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>2 · Worker protection</h3><p class="sub">Automation governed as labor policy; explicit AFL-CIO alliance.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>3 · Consumer cost</h3><p class="sub">Corporations "pay their fair share"; public shouldn't subsidize hyperscalers.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--purple)"></span>4 · Climate &amp; resources</h3><p class="sub">Frontier tech governed as an energy, water &amp; grid problem.</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--bad)"></span>5 · State leadership</h3><p class="sub">Act where Congress won't — and resist federal preemption of state AI law.</p></div>
+      <div class="card" style="background:var(--panel2)"><h3><span class="dot" style="background:#fff"></span>The synthesis</h3><p class="sub">Unaccountable tech <b style="color:#fff">erodes public trust</b> — so put a human, an audit, and a regulator behind every system.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 LANDSCAPE -->
+  <section class="slide">
+    <div class="kicker k2">The Map</div>
+    <h2>Gonzalez's frontier-tech portfolio</h2>
+    <div class="three">
+      <div class="card"><h3>⚡ Data centers &amp; energy</h3><ul><li><b>S.10642</b> — hyperscale moratorium</li><li>90%-renewable mandate; new rate classes</li></ul></div>
+      <div class="card"><h3>🤖 Artificial intelligence</h3><ul><li><b>S.1169-A</b> — NY AI Act</li><li><b>S.7543-B / S.7599-C</b> — government AI</li><li><b>S.7263</b> — chatbots · <b>S.10425</b> — police AI</li></ul></div>
+      <div class="card"><h3>🔒 Privacy &amp; cybersecurity</h3><ul><li><b>S.5007</b> — Secure Our Data Act</li><li>PPPL warrant reform · biometric limits</li></ul></div>
+      <div class="card"><h3>🗳️ Elections &amp; deepfakes</h3><ul><li>Content provenance / synthetic media</li><li>Election cybersecurity</li></ul></div>
+      <div class="card"><h3>🧑‍⚖️ Algorithmic accountability</h3><ul><li>Consequential automated decisions</li><li>Human review · audits · appeal rights</li></ul></div>
+      <div class="card"><h3>🧭 Philosophy</h3><ul><li>People-first, anti-Big-Tech</li><li>State action absent federal law</li></ul></div>
+    </div>
+    <p class="sub" style="margin-top:1rem"><b style="color:#fff">Track record:</b> 2 laws signed, 2 through the Senate, several pending — an unusually high conversion rate for emerging-tech legislation.</p>
+  </section>
+
+  <!-- 5 DATA CENTER SIGNATURE -->
+  <section class="slide">
+    <div class="kicker kw">Signature Fight · 2026</div>
+    <h2>The Responsible Data Center Development Act</h2>
+    <div class="row"><span class="chip senate">Passed Senate ~43–17 → awaits Gov. Hochul</span><span class="chip">First-in-the-nation if signed</span></div>
+    <div class="two">
+      <div><ul>
+        <li><b>S.10642 / A.11560</b> (with Asm. Barrett) — a <b>one-year statewide moratorium</b> on DEC permits for "large data centers."</li>
+        <li>"Large" = <b>20+ MW peak demand</b> — i.e. the hyperscale, AI-training class.</li>
+        <li>Explicitly a response to <b>AI-driven energy demand:</b> "As artificial intelligence drives an unprecedented demand for new hyperscale data centers, New York faces a critical choice."</li>
+      </ul></div>
+      <div class="card" style="border-left:3px solid var(--warn)">
+        <h3><span class="dot" style="background:var(--warn)"></span>The framing</h3>
+        <blockquote style="font-size:1.2rem;border:none;padding:0;margin:.2rem 0;border-left:none">"For too long Big Tech has benefited from under-regulation, writing their own rules on large scale data center development with little accountability or transparency on local impacts."</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 DATA CENTER DETAILS -->
+  <section class="slide">
+    <div class="kicker kw">S.10642 · The substance</div>
+    <h2>What the moratorium bill actually mandates</h2>
+    <div class="two">
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Energy &amp; climate</h3><ul>
+        <li><b>90% renewable by 2040</b>, phased: ≥⅓ by 2030–34, ≥⅔ by 2035–39</li>
+        <li>Prioritize <b>on-site renewable generation</b></li>
+        <li>Energy-efficiency goals for centers over <b>5 MW</b></li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Who pays</h3><ul>
+        <li><b>New separate electric &amp; water rate classes</b> for centers over 20 MW</li>
+        <li>So ratepayers don't subsidize hyperscaler consumption</li>
+        <li>One-year pause to <b>study environmental &amp; economic impacts</b> first</li>
+      </ul></div>
+    </div>
+    <div class="note">"Technology should improve people's lives, not drive up utility bills, strain our energy grid, or undermine our climate goals… corporations pay their fair share of the costs." <small class="cite">— Sen. Gonzalez</small></div>
+  </section>
+
+  <!-- 7 SECTION: AUTOMATED DECISIONS -->
+  <section class="slide divider center">
+    <div class="secnum">II</div>
+    <div class="kicker">Deep Dive</div>
+    <h1>Consequential automated decisions</h1>
+    <p class="lede" style="margin-top:1.2rem">Her algorithmic-accountability architecture — three layers, one spine: a <b style="color:#fff">human in the loop, an audit on the system, and a regulator with teeth.</b></p>
+  </section>
+
+  <!-- 8 LANDSCAPE OF ADM -->
+  <section class="slide">
+    <div class="kicker">The Architecture</div>
+    <h2>Three layers of automated-decision regulation</h2>
+    <div class="pillars">
+      <div class="pillar"><div class="ico">🏢</div><h3>Private high-risk AI</h3><p>Companies building &amp; deploying AI for life-altering decisions about ordinary people.</p><div class="bills">NY AI Act · S.1169-A</div></div>
+      <div class="pillar"><div class="ico">🏛️</div><h3>Government AI</h3><p>The State's own use of automated systems on benefits, rights &amp; its workforce.</p><div class="bills">LOADinG · S.7543-B<br>Gov't ADM · S.7599-C</div></div>
+      <div class="pillar"><div class="ico">💬</div><h3>Targeted harms</h3><p>Narrow liability for specific abuses — chatbots posing as licensed pros; police AI.</p><div class="bills">S.7263 · S.10425</div></div>
+    </div>
+  </section>
+
+  <!-- 9 CONSEQUENTIAL DECISION -->
+  <section class="slide">
+    <div class="kicker">The Hinge Concept</div>
+    <h2>What is a "consequential decision"?</h2>
+    <p class="lede" style="margin-bottom:1.3rem">A decision with a <b style="color:#fff">material legal or similarly significant effect</b> on access to, or the cost / terms of, life's essentials:</p>
+    <div class="three">
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Livelihood</h3><ul><li><b>Employment</b> — hiring, pay, promotion, firing</li><li><b>Education</b> — admissions, aid, certification</li><li><b>Financial</b> — mortgage, credit</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Body &amp; home</h3><ul><li><b>Housing</b> — rental, lodging</li><li><b>Healthcare &amp; insurance</b></li><li><b>Family planning</b> — adoption, reproductive svcs</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>The state</h3><ul><li><b>Law enforcement</b></li><li><b>Legal services</b></li><li><b>Government benefits</b></li></ul></div>
+    </div>
+    <p class="sub" style="margin-top:1rem">"High-risk" = a <i>substantial factor</i> in such a decision <b>or</b> a material impact on statutory/constitutional rights. <small class="cite">— S.1169-A §85</small></p>
+  </section>
+
+  <!-- 10 AI ACT OVERVIEW -->
+  <section class="slide">
+    <div class="kicker">Layer 1 · Private Sector</div>
+    <h2>The New York AI Act &nbsp;<span class="chip senate">Passed Senate 48–13</span></h2>
+    <div class="two">
+      <div><ul>
+        <li><b>S.1169-A</b> — introduced Jan 8, 2025; Gonzalez + 14 co-sponsors.</li>
+        <li>Passed Senate <b>51–8</b> (2025) &amp; <b>48–13</b> (June 3, 2026); now in the Assembly (A.8884).</li>
+        <li>New <b>Article 8-A, Civil Rights Law</b>; ties into Exec. Law §296 anti-discrimination.</li>
+        <li>Effective 1 year after signing; audits phase in at 2 years.</li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>The whole machine</h3>
+        <p class="sub" style="font-size:1.05rem">Anyone who <b style="color:#fff">builds</b> (developer) or <b style="color:#fff">uses</b> (deployer) high-risk AI owes <b style="color:#fff">"reasonable care to prevent foreseeable risk of algorithmic discrimination"</b> — backed by independent audits, consumer notice + appeal, an AG enforcer, and a <b style="color:#fff">private right to sue.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 DEVELOPER -->
+  <section class="slide">
+    <div class="kicker">NY AI Act · S.1169-A</div>
+    <h2>Duties on <span style="color:var(--accent)">developers</span> (the builders)</h2>
+    <div class="two">
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Audit &amp; document</h3><ul>
+        <li><b>Third-party audit</b> within 6 months, then <b>annually</b></li>
+        <li>Written <b>risk-management program</b> per the <b>NIST AI RMF v1.0</b></li>
+        <li>Auditors must be <b>truly independent</b> — no client work in prior 12 mo, no competing AI for 5 yrs, no results-contingent fees</li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Disclose &amp; protect</h3><ul>
+        <li>File with the <b>AG</b> within 6 mo: system + intended uses + training-data overview</li>
+        <li><b>"Reasonable care"</b> against foreseeable algorithmic discrimination</li>
+        <li><b>Whistleblower protection</b> — no retaliation</li>
+      </ul></div>
+    </div>
+    <div class="note"><b>Guardrail on auditors:</b> AI can't <i>write</i> an audit "without meaningful human review," and you can't audit one AI with another un-audited one. <small class="cite">§87(6)</small></div>
+  </section>
+
+  <!-- 12 DEPLOYER -->
+  <section class="slide">
+    <div class="kicker">NY AI Act · S.1169-A</div>
+    <h2>Duties on <span style="color:var(--accent2)">deployers</span> (the users)</h2>
+    <div class="two">
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Before the decision</h3><ul>
+        <li><b>5-business-day advance notice</b>, plain language, in every language served</li>
+        <li>Offer an <b>opt-out to a human</b> — no penalty</li>
+        <li>Own audits at 6 mo / 1 yr / then biennial; test <b>real-world accuracy</b></li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>After the decision</h3><ul>
+        <li>Within 5 days, <b>tell the person AI was used</b> + appeal path</li>
+        <li>Appeal = <b>contest, submit evidence, get human review</b>; 45-day response</li>
+        <li>File impact-assessment reports with the AG</li>
+      </ul></div>
+    </div>
+    <div class="note" style="border-left-color:var(--accent2)"><b style="color:var(--accent2)">Liability on the operator:</b> "legally responsible for quality and accuracy of all consequential decisions made, including any bias or algorithmic discrimination." Rights <b>cannot be waived.</b> <small class="cite">§86-A</small></div>
+  </section>
+
+  <!-- 13 CONSUMER RIGHTS -->
+  <section class="slide">
+    <div class="kicker">NY AI Act · S.1169-A</div>
+    <h2>The consumer's four rights</h2>
+    <div class="grid-rights">
+      <div class="rstep"><div class="n">01</div><h4>Know — early</h4><p>Notice ≥5 business days before AI is used, in plain language.</p></div>
+      <div class="rstep"><div class="n">02</div><h4>Opt out</h4><p>Route to a human — no punishment, decision in 45 days.</p></div>
+      <div class="rstep"><div class="n">03</div><h4>Told after</h4><p>Within 5 days, learn AI decided + how to challenge.</p></div>
+      <div class="rstep"><div class="n">04</div><h4>Appeal</h4><p>Contest, add evidence, get <b style="color:#fff">meaningful human review.</b></p></div>
+    </div>
+    <div class="note" style="margin-top:1.5rem"><b>Fine print:</b> opt-out &amp; appeal are mutually exclusive per decision; each limited to once per 6-month window. An <b>emergency exception</b> waives notice timing if delay would imminently harm — but never waives human review. <small class="cite">§86-A(1)–(5)</small></div>
+  </section>
+
+  <!-- 14 DISCRIMINATION + BAN -->
+  <section class="slide">
+    <div class="kicker">NY AI Act · S.1169-A</div>
+    <h2>Discrimination standard &amp; the bright-line ban</h2>
+    <div class="two">
+      <div>
+        <h3 style="font-size:1.12rem;color:#fff;margin-bottom:.6rem">"Algorithmic discrimination," defined broadly</h3>
+        <p class="sub">Unjustified differential treatment by <b style="color:#fff">age, race, ethnicity, creed, religion, color, national origin, citizenship/immigration status, sexual orientation, gender identity/expression, military status, sex, disability, genetic traits, familial &amp; marital status, pregnancy &amp; outcomes, height, weight, reproductive autonomy, or domestic-violence-victim status.</b></p>
+        <p class="sub" style="margin-top:.8rem">Carve-outs: bias-testing, diversity outreach, private clubs. <small class="cite">§85(1)</small></p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--bad)">
+        <h3><span class="dot" style="background:var(--bad)"></span>Prohibited outright: social scoring</h3>
+        <p class="sub">No one may build/deploy/sell AI that <b style="color:#fff">scores a person's "trustworthiness"</b> from social behavior or personality where the score produces treatment in <b>unrelated contexts</b> or <b>disproportionate</b> to the behavior.</p>
+        <p class="sub" style="margin-top:.6rem"><small class="cite">§89-A — an EU-AI-Act-style ban</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 ENFORCEMENT -->
+  <section class="slide">
+    <div class="kicker">NY AI Act · S.1169-A</div>
+    <h2>Enforcement — teeth, not just rules</h2>
+    <div class="three">
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Attorney General</h3><ul><li><b>Injunction without proving injury</b></li><li>Up to <b>$20,000 / violation</b> + restitution</li><li><b>Public database</b> of redacted reports &amp; audits</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Private right of action</h3><ul><li><b>Any harmed person</b> can sue directly</li><li>Court <b>"shall award compensatory damages and legal fees"</b></li></ul></div>
+      <div class="card" style="border-left:3px solid var(--warn)"><h3><span class="dot" style="background:var(--warn)"></span>Burden-shift</h3><ul><li>Rebuttable <b>presumption of violation &amp; causation</b></li><li>Rebut only by <b>clear &amp; convincing evidence</b> — an audit alone is <b>not enough</b></li></ul></div>
+    </div>
+    <div class="note" style="margin-top:1.3rem"><b>Why it's the battleground:</b> the private right of action + burden-shift lets individuals litigate without waiting for the regulator, and forces companies to <i>prove</i> the system was clean.</div>
+  </section>
+
+  <!-- 16 GOV ADM -->
+  <section class="slide">
+    <div class="kicker">Layer 2 · Government's own AI</div>
+    <h2>Two companion laws — both already enacted</h2>
+    <div class="two">
+      <div class="card" style="border-left:3px solid var(--accent2)">
+        <div class="row" style="margin-bottom:.7rem"><span class="chip law">LAW · Chapter 674</span></div>
+        <h3 style="color:#fff;font-size:1.25rem;margin-bottom:.3rem">LOADinG Act — S.7543-B</h3>
+        <p class="sub">Legislative Oversight of Automated Decision-making in Government. Passed Senate <b style="color:#fff">61–0</b>; <b style="color:#fff">signed Dec 21, 2024.</b></p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--accent2)">
+        <div class="row" style="margin-bottom:.7rem"><span class="chip law">LAW · Chapter 711</span></div>
+        <h3 style="color:#fff;font-size:1.25rem;margin-bottom:.3rem">Gov't ADM — S.7599-C</h3>
+        <p class="sub">The <b style="color:#fff">May-2025 "AI Week" bill.</b> Amends technology, education &amp; civil-service laws. Senate <b style="color:#fff">59–0</b>; <b style="color:#fff">signed Dec 19, 2025.</b></p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:1rem">Near-identical DNA — same definitions, same human-review spine, same worker protections. New York <b style="color:#fff">regulating itself.</b></p>
+  </section>
+
+  <!-- 17 GOV ADM CONTENTS -->
+  <section class="slide">
+    <div class="kicker">Government ADM · S.7599-C + LOADinG</div>
+    <h2>What the government-AI laws require</h2>
+    <div class="two">
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Human control + bias kill-switch</h3><ul>
+        <li>No ADM on <b>benefits, rights, civil liberties, safety</b> without <b>"continued &amp; operational meaningful human review"</b></li>
+        <li>Same bar on <b>procurement</b></li>
+        <li>If assessment finds <b>bias → agency must CEASE</b> the system &amp; its outputs</li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Assess + disclose</h3><ul>
+        <li><b>Impact assessment</b> pre-deployment, <b>every 2 years</b>, &amp; before material changes</li>
+        <li>Filed with <b>Governor + legislative leaders ≥30 days</b> ahead; <b>published online</b></li>
+        <li>All existing systems <b>disclosed to the legislature within 1 year</b></li>
+      </ul></div>
+    </div>
+    <p class="sub" style="margin-top:.9rem"><b style="color:#fff">"Meaningful human review"</b> = a trained person who understands the system's limits and can <b style="color:#fff">approve, deny, or modify</b> any decision. Not a rubber stamp.</p>
+  </section>
+
+  <!-- 18 WORKER PROTECTION -->
+  <section class="slide center">
+    <div class="kicker k2">The labor clause · LOADinG Act</div>
+    <h2 style="max-width:30ch">AI may not be used to displace public employees</h2>
+    <blockquote class="g" style="font-size:1.3rem">"The use of an automated decision-making system shall not result in the discharge, displacement or loss of position — including partial displacement such as a reduction in hours, wages, or benefits — or impair existing collective bargaining agreements…"
+      <cite>S.7543-B (LOADinG Act), worker-protection clause</cite>
+    </blockquote>
+    <ul style="margin-top:1.2rem;max-width:72ch">
+      <li>No <b>transfer of current duties</b> from state employees to a system</li>
+      <li>No <b>transfer of future duties</b> ordinarily performed by employees</li>
+      <li><b>Civil-service status, collective-bargaining membership &amp; all terms of employment "preserved and protected"</b></li>
+    </ul>
+    <p class="sub" style="margin-top:1rem">Co-authored with the <b style="color:#fff">NYS AFL-CIO (Pres. Mario Cilento)</b> — automation as labor policy.</p>
+  </section>
+
+  <!-- 19 TARGETED: CHATBOT + POLICE AI -->
+  <section class="slide">
+    <div class="kicker">Layer 3 · Targeted harms</div>
+    <h2>Chatbots &amp; police AI</h2>
+    <div class="two">
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>Chatbot liability — S.7263 <span class="chip committee" style="margin-left:.4rem">In committee</span></h3><ul>
+        <li>Bars operators from knowingly letting a chatbot <b>impersonate a licensed professional</b></li>
+        <li>Covers doctors, nurses, pharmacists, psychologists, social workers, engineers, architects <b>+ attorneys</b></li>
+        <li>Requires clear <b>"you're talking to an AI" disclosure</b></li>
+        <li>Private suits + AG up to <b>$15,000/day</b>; safe harbor if a user circumvents safeguards</li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--bad)"></span>Police AI disclosure — S.10425 <span class="chip committee" style="margin-left:.4rem">In committee</span></h3><ul>
+        <li>Requires law-enforcement agencies to <b>inventory and publish policy</b> for AI used in criminal investigations</li>
+        <li>Referred to Senate Codes Committee, May 2026</li>
+        <li>Part of the May-2025 <b>AI Week package</b> (7–8 bills) opposing the federal 10-year AI-moratorium proposal</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 20 PRIVACY & CYBER -->
+  <section class="slide">
+    <div class="kicker">Beyond AI</div>
+    <h2>Privacy, cybersecurity &amp; surveillance</h2>
+    <div class="three">
+      <div class="card"><h3><span class="dot" style="background:var(--accent2)"></span>Secure Our Data Act</h3><ul><li><b>S.5007</b> — anti-ransomware</li><li>State entities must build data-protection standards, vulnerability testing, system inventory &amp; incident plans</li><li>Passed Senate May 2023</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Warrant reform (PPPL)</h3><ul><li>Modernizes NY's 1983 privacy law (w/ Asm. Epstein)</li><li><b>Bars police from getting personal data from agencies without a warrant</b> (emergency exception)</li><li>"Shouldn't have to choose between using government services and safeguarding privacy"</li></ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>Biometric limits</h3><ul><li>Bills tied to police biometric / facial-recognition surveillance (S.3044, S.9131)</li><li><small class="cite">Lower confidence — surfaced in research, not fully verified</small></li></ul></div>
+    </div>
+  </section>
+
+  <!-- 21 ELECTIONS -->
+  <section class="slide">
+    <div class="kicker kp">Elections Committee chair</div>
+    <h2>Election technology &amp; synthetic media</h2>
+    <div class="two">
+      <div class="card"><h3><span class="dot" style="background:var(--purple)"></span>Deepfakes &amp; content provenance</h3><ul>
+        <li>Work on <b>deceptive synthetic media</b> in campaigns — disclosure of AI-generated political content</li>
+        <li><b>Content-provenance</b> standards so voters can trace authentic media</li>
+        <li>Pairs her AI expertise with her Elections gavel</li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Election cybersecurity</h3><ul>
+        <li>2026 elections-cybersecurity package (incl. bill <b>S.7963</b>)</li>
+        <li>Hardening voter systems &amp; infrastructure against attacks</li>
+        <li><small class="cite">Real strand; specifics under-verified in this research run</small></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 22 SCORECARD -->
+  <section class="slide">
+    <div class="kicker k2">Status Scorecard</div>
+    <h2>Where her bills stand (June 2026)</h2>
+    <table>
+      <tr><th>Bill</th><th>Governs</th><th>Status</th><th>Vote</th></tr>
+      <tr><td><b>S.7543-B</b> LOADinG Act</td><td>Gov't ADM + worker protection</td><td><span class="tag t-law">SIGNED · Ch. 674</span></td><td>61–0</td></tr>
+      <tr><td><b>S.7599-C</b> Gov't ADM (AI Week)</td><td>Agency ADM, assessments, disclosure</td><td><span class="tag t-law">SIGNED · Ch. 711</span></td><td>59–0</td></tr>
+      <tr><td><b>S.1169-A</b> NY AI Act</td><td>Private high-risk AI, discrimination</td><td><span class="tag t-sen">PASSED SENATE → Assembly</span></td><td>48–13</td></tr>
+      <tr><td><b>S.10642</b> Data Center Act</td><td>Hyperscale moratorium + energy</td><td><span class="tag t-sen">PASSED SENATE → Governor</span></td><td>~43–17</td></tr>
+      <tr><td><b>S.5007</b> Secure Our Data Act</td><td>State cybersecurity / ransomware</td><td><span class="tag t-sen">PASSED SENATE ('23)</span></td><td>—</td></tr>
+      <tr><td><b>S.7263</b> Chatbot liability</td><td>AI posing as licensed pros</td><td><span class="tag t-com">IN COMMITTEE</span></td><td>—</td></tr>
+      <tr><td><b>S.10425</b> Police AI disclosure</td><td>Law-enforcement AI inventory</td><td><span class="tag t-com">IN COMMITTEE</span></td><td>—</td></tr>
+    </table>
+  </section>
+
+  <!-- 23 CAVEATS -->
+  <section class="slide">
+    <div class="kicker">Caveats &amp; Sources</div>
+    <h2>How to read this deck</h2>
+    <div class="two">
+      <div><ul>
+        <li><b>Time-sensitive.</b> Statuses are June-2026 snapshots; S.1169-A &amp; S.10642 had passed the Senate but not final enactment.</li>
+        <li><b>Two government bills overlap heavily.</b> LOADinG (2024) is foundational; S.7599-C (2025) extends the model — both enacted.</li>
+        <li><b>Some strands under-verified</b> — biometrics, deepfakes &amp; election cybersecurity surfaced in research but weren't fully fact-checked.</li>
+        <li><b>Framing quotes</b> come largely from her own press releases — accurate for her stated positions, not independent impact assessment.</li>
+      </ul></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Sources</h3><ul>
+        <li>nysenate.gov — bill texts &amp; vote records (S.1169-A, S.7543-B, S.7599-C, S.7263, S.10425, S.10642, S.5007)</li>
+        <li>Gonzalez AI-Week press release (May 2025)</li>
+        <li>NYS AFL-CIO op-ed w/ Pres. Cilento (Times Union, Oct 2024)</li>
+        <li>Method: fan-out web research → adversarial fact-checking → direct primary-source retrieval</li>
+      </ul></div>
+    </div>
+    <p class="sub" style="margin-top:1.3rem;text-align:center">Compiled June 2026 · sources searched, claims 3-vote verified, bill text quoted from primary sources.</p>
+  </section>
+
+</div>
+
+<div class="hint">← → / Space · click edges · F = fullscreen</div>
+<div class="pageno" id="pageno"></div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const prog=document.getElementById('prog'), pageno=document.getElementById('pageno');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    prog.style.width=((i+1)/slides.length*100)+'%';
+    pageno.textContent=(i+1)+' / '+slides.length;
+    location.hash=i+1;
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(slides.length-1)}
+    else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+  });
+  document.addEventListener('click',e=>{ if(e.target.closest('a'))return; if(e.clientX>window.innerWidth*0.5)show(i+1);else show(i-1); });
+  const start=parseInt(location.hash.replace('#',''))||1;
+  show(start-1);
+</script>
+</body>
+</html>
